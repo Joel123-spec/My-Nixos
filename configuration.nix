@@ -48,6 +48,12 @@
 
   networking.hostName = "nixos"; # Define your hostname.
 
+  # Bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
+
   # Enable networking
   networking.networkmanager.enable = true;
 
@@ -113,6 +119,7 @@
       i3bar-river
       fastfetch
       nvtopPackages.full
+      overskride
     ];
 
     programs.steam.enable = true; # Steam
