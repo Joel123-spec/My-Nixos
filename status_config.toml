@@ -18,6 +18,14 @@ button = "left"
 cmd = "foot -e nmtui"
 
 [[block]]
+block = "custom"
+command = "echo ' 󰂯 '"
+interval = "once"
+[[block.click]]
+button = "left"
+cmd = "sh -c 'overskride'"
+
+[[block]]
 block = "sound"
 driver = "pulseaudio"
 max_vol = 150
