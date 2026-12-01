@@ -46,11 +46,21 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
+  # NIC
+  boot.extraModulePackages = [ config.boot.kernelPackages.r8168 ];
+  boot.blacklistedKernelModules = [ "r8169" ];
+
   networking.hostName = "hybrid"; # Define your hostname.
+
+  # Bluetooth
+  hardware.bluetooth = {
+    enable = true;
+    powerOnBoot = true;
+  };
 
   # Enable networking
   networking.networkmanager.enable = true;
-
+  
   # Services
   services.seatd.enable = true;
   services.xserver.videoDrivers = [ "nvidia" ];
@@ -77,17 +87,21 @@
     modesetting.enable = true;
     open = true;
 
+    powerManagement = {
+      enable = true;
+      finegrained = true;
+    };
+    
     package = config.boot.kernelPackages.nvidiaPackages.stable;
 
     prime = {
       offload = {
         enable = true;
         enableOffloadCmd = true;
-      };
-      
+      };  
       amdgpuBusId = "PCI:5:0:0";
       nvidiaBusId = "PCI:1:0:0";
-    };
+    };    
   };
 
   # Set your time zone.
@@ -127,11 +141,13 @@
       wl-clipboard
       wlr-randr
       wdisplays
+      overskride
       myxer # replaced pavucontrol
       i3status-rust
       i3bar-river
       fastfetch
       nvtopPackages.full
+      kanshi
     ];
 
     programs.steam.enable = true; # Steam
