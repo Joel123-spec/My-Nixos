@@ -1,3 +1,5 @@
+I am ARCHIVING for the purpose due to I believe a better different setup is possible keeping the configuration more standard, and local
+
 # My-Nixos
 My Nixos Setup
 
