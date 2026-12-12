@@ -1,4 +1,5 @@
-I am ARCHIVING for the purpose due to I believe a better different setup is possible keeping the configuration more standard, and local
+New Setup:
+I'll keep this as v1
 
 # My-Nixos
 My Nixos Setup
@@ -7,8 +8,8 @@ This is my Nix configuration setup and organization I use Wayland protocol with 
 
 I am new to the Nixos community
 
-THIS IS THE MAIN BRANCH!
-The main branch just means that this is the exact configuration designed and used for my laptop
+THIS IS THE V1 BRANCH!
+The v1 branch just means that this **used** to be the exact configuration designed and used for my laptop
 
 Laptop(from fastfetch):
 ```
