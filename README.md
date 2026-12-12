@@ -1,23 +1,10 @@
 New Setup:
-I'll keep this as v1
 
 # My-Nixos
 My Nixos Setup
 
-This is my Nix configuration setup and organization I use Wayland protocol with River to use Argen Window Manager
+This is my Nix configuration setup
 
-I am new to the Nixos community
+I am new-ish to the Nixos community
 
-THIS IS THE V1 BRANCH!
-The v1 branch just means that this **used** to be the exact configuration designed and used for my laptop
-
-Laptop(from fastfetch):
-```
-OS: NixOS 26.05 (Yarara) x86_64
-Host: Lenovo IdeaPad Gaming 3 15ARH7 (82SB)
-Kernel: Linux 6.18.62
-WM: river (Wayland)
-CPU: AMD Ryzen 5 6600H (12) @ 4.57 GHz
-GPU 1: NVIDIA GeForce RTX 3050 Mobile
-GPU 2: AMD Radeon 660M
-```
+THIS IS THE MAIN BRANCH
