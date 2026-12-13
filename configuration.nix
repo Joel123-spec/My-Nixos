@@ -5,46 +5,24 @@
 { config, pkgs, lib, ... }:
 
   let
-    river-next = builtins.fetchTarball {
-      url = "https://github.com/dmkhitaryan/river-next-nix-module/archive/refs/heads/stable.tar.gz";
-    };
-    
-    home-manager = builtins.fetchTarball {
-      url = "https://github.com/nix-community/home-manager/archive/refs/heads/release-26.05.tar.gz";
-    };
-
-    nixpkgsUnstable = builtins.fetchTarball {
-      url = "https://github.com/NixOS/nixpkgs/archive/nixos-unstable.tar.gz";
-    };
-    
-    pkgsUnstable = import nixpkgsUnstable {
-      system = pkgs.stdenv.hostPlatform.system;
-      config.allowUnfree = true;
+    flake = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/flake.nix";
+      hash = "sha256-K6yRKoMzJv21I0WvAxjwWxZQ1hoE5RL3GXhyeXxJCnk="; 
     };
 
   in
   {
     imports = [
       ./hardware-configuration.nix
-      "${home-manager}/nixos"
-      "${river-next}/river-module.nix"
     ];
-
-  # Override from stable channel
-  nixpkgs.overlays = [
-   (final: prev: {
-     zig = pkgsUnstable.zigPackages."0.17";
-     wivrn = pkgsUnstable.wivrn;
-    })
-   ];
-
-  # Experimental Features
-  nix.settings.experimental-features = [ "nix-command" "flakes" ];
   
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
+
+  # Experimental
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   # NIC
   boot.extraModulePackages = [ config.boot.kernelPackages.r8168 ];
@@ -55,15 +33,16 @@
   # Bluetooth
   hardware.bluetooth = {
     enable = true;
-    powerOnBoot = true;
+    powerOnBoot = false;
   };
 
   # Enable networking
   networking.networkmanager.enable = true;
   
   # Services
+  services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
+  services.thermald.enable = true;
   services.seatd.enable = true;
-  services.xserver.videoDrivers = [ "nvidia" ];
 
   # Sound via pipewire
   services.pipewire = {
@@ -72,26 +51,19 @@
     alsa.support32Bit = true;
     pulse.enable = true;
     jack.enable = true;
-    wireplumber.enable = true;
   };
 
-  # VR
-  services.wivrn = {
-    enable = true;
-    openFirewall = true;
-    package = pkgsUnstable.wivrn; # Reason for pulling the unstable wivrn is so it would match the same version as the headset quest 3
-  };
-   
   # Nvida
   hardware.nvidia = {
     modesetting.enable = true;
-    open = true;
+    open = false;
 
     powerManagement = {
       enable = true;
       finegrained = true;
     };
     
+    #package = pkgs.linuxPackages_cachyos-lto.nvidiaPackages.beta;
     package = config.boot.kernelPackages.nvidiaPackages.stable;
 
     prime = {
@@ -104,6 +76,11 @@
     };    
   };
 
+  # Variables
+  environment.sessionVariables = {
+ #   WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:05:00.0-card";
+  };
+
   # Set your time zone.
   time.timeZone = "America/New_York";
 
@@ -114,7 +91,7 @@
   users.users."joel" = {
     isNormalUser = true;
     description = "joel";
-    extraGroups = [ "networkmanager" "wheel" "video" "seat" "input" ];
+    extraGroups = [ "networkmanager" "wheel" "video" "input" "seat" ];
     packages = with pkgs; [];
   };
 
@@ -131,82 +108,59 @@
     environment.systemPackages = with pkgs; [
       micro
       firefox
-      curl
-      heroic
-      libinput
-      ## Packages for the desktop envirment
-      python3 # strictly used for argen keybind hopfully changed soon (unaffiliated) https://codeberg.org/pkap/argen/pulls/31
+      fuzzel
+      foot
       brightnessctl
-      adwaita-icon-theme
       wl-clipboard
-      wlr-randr
       wdisplays
       overskride
-      myxer # replaced pavucontrol
-      i3status-rust
-      i3bar-river
+      myxer
       fastfetch
       nvtopPackages.full
-      kanshi
     ];
-
-    programs.steam.enable = true; # Steam
-
-  # River --environment setup
-  
-  # Fonts and icons
-  fonts.packages = with pkgs; [
-    font-awesome # Icons
-    nerd-fonts.jetbrains-mono # Font
-  ];
   
   # Login Manager
-   services.displayManager.defaultSession = "river-argen";
+   services.displayManager.defaultSession = "river";
    services.displayManager.ly.enable = true; # Login Manager
 
-  # River
-  programs.river-next = {
-      enable = true;
-      windowManagers = [ "argen" ];
-  
-      extraPackages = with pkgs; [
-        foot
-        fuzzel
-        (pkgs.callPackage (import "${river-next}/default.nix").packages.channel { }) # magical leopardon
-      ];
-    };
-    
-  # configuration files
-  home-manager.users = lib.genAttrs
-    (lib.attrNames (lib.filterAttrs (n: v: v.isNormalUser) config.users.users))
-      (username: {
-        home.stateVersion = "26.05";
-        home.file.".config/argen/init" = {
-         executable = true;
-         source = builtins.fetchurl {
-          url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/argen_init"; # Argen Init Config
-         };
-        };
-      home.file.".config/i3bar-river/config.toml" = { 
-        source = builtins.fetchurl {
-         url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/bar_config.toml"; # i3bar-river Config
-         };
-        };
-      home.file.".config/river/config.rh" = { 
-              source = builtins.fetchurl {
-               url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/channel_config.rh"; # MOUSE CONFIG (took awhile)
-               };
-              };
-      home.file.".config/i3status-rust/config.toml" = {
-        source = builtins.fetchurl {
-         url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/status_config.toml"; # i3status-rust Config
-         };
-        };
-      });
- 
+   # River
+   programs.river-classic = {
+     enable = true;
+   };
 
-  # End of River --environment setup
-  
+  # Configuration File(s)
+  home-manager.users = lib.genAttrs
+  (lib.attrNames (lib.filterAttrs (n: v: v.isNormalUser) config.users.users))
+  (username: { config, ... }: {
+  	home.stateVersion = "26.05";
+  	imports = [ ./mutability.nix ];
+  	home.file.".config/river/init" = {
+  		executable = true;
+  		mutable = true;
+  		force = true;
+  		source = pkgs.fetchurl {
+  			url = "https://raw.githubusercontent.com/riverwm/river-classic/refs/heads/main/example/init";
+  			hash = "sha256-1mQwbmoiLyNG3RvQf7cBT0XZzNvzGPmObYsZjZRHxes=";
+  		};
+  	  };
+	});
+
+
+  # /etc/nixos Files
+    system.activationScripts.seedEtcNixFlake = lib.stringAfter [ "etc" ] ''
+      if [ ! -e /etc/nixos/flake.nix ]; then
+      install -m 0644 -o root -g root ${flake} /etc/nixos/flake.nix
+      fi
+    '';
+
+	# Restart HomeManagerf service
+  system.activationScripts.restartHomeManager = {
+    deps = [ "users" "groups" ];
+    text = ''
+      ${pkgs.systemd}/bin/systemctl restart home-manager-*.service || true
+    '';
+  };
+
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
   #
