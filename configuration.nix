@@ -29,7 +29,8 @@
   # Chaotic CachyOS Kernel
   boot.kernelPackages = pkgs.linuxPackages_cachyos-lts;
 
-  chaotic.mesa-git.enable = true;
+  # Nvidia GSP
+  boot.kernelParams = [ "nvidia.NVreg_EnableGpuFirmware=0" ];
   
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -114,9 +115,13 @@
   nixpkgs.config.allowUnfree = true; 
 
   hardware.graphics = {
-      enable = true;
-      enable32Bit = true;
-    };
+    enable = true;
+    enable32Bit = true;
+    package = pkgs.mesa_git;
+    extraPackages = [
+    config.hardware.nvidia.package
+    ];
+  };
   
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
