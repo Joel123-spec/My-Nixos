@@ -74,7 +74,7 @@
       finegrained = true;
     };
     
-    package = pkgs.linuxPackages_cachyos-lto.nvidiaPackages.beta;
+    package = pkgs.nvidia_cachyos-lts;
 
     prime = {
       offload = {
@@ -132,6 +132,7 @@
       myxer
       fastfetch
       lan-mouse_git
+      pkgs.nvtopPackages.full
     ];
   
   # Login Manager
