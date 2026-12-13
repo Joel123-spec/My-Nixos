@@ -16,10 +16,11 @@
       hybrid = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
+		{
+		nixpkgs.config.problems.handlers.cups.broken = "warn";
+		}
           ./configuration.nix
-          chaotic.nixosModules.nyx-cache
-          chaotic.nixosModules.nyx-overlay
-          chaotic.nixosModules.nyx-registry
+          chaotic.nixosModules.default
           home-manager.nixosModules.home-manager
         ];
       };
