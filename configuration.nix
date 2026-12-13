@@ -49,7 +49,6 @@
   
   # Services
   services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
-  services.printing.enable = false;
   services.thermald.enable = true;
   services.seatd.enable = true;
   
@@ -130,7 +129,6 @@
       overskride
       myxer
       fastfetch
-      lan-mouse_git
     ];
   
   # Login Manager
