@@ -27,7 +27,7 @@
   boot.loader.timeout = 1;
 
   # Chaotic CachyOS Kernel
-  boot.kernelPackages = pkgs.linuxPackages_cachyos;
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-lts;
 
   chaotic.mesa-git.enable = true;
   
