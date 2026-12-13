@@ -29,6 +29,8 @@
   # Chaotic CachyOS Kernel
   boot.kernelPackages = pkgs.linuxPackages_cachyos;
 
+  chaotic.mesa-git.enable = true;
+  
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -129,6 +131,7 @@
       overskride
       myxer
       fastfetch
+      lan-mouse_git
     ];
   
   # Login Manager
