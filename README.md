@@ -4,6 +4,7 @@ Improvements
 * Less memory
 * More configurable outside of config but still no outside interaction needed
 * slightly more organized and better with showing my sources of code
+* speed
 
 # My-Nixos
 My Nixos Setup
