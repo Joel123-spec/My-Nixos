@@ -26,6 +26,9 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
+  # Chaotic CachyOS Kernel
+  boot.kernelPackages = pkgs.linuxPackages_cachyos;
+
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -46,8 +49,10 @@
   
   # Services
   services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
+  services.printing.enable = false;
   services.thermald.enable = true;
   services.seatd.enable = true;
+  
 
   # Sound via pipewire
   services.pipewire = {
@@ -68,8 +73,7 @@
       finegrained = true;
     };
     
-    #package = pkgs.linuxPackages_cachyos-lto.nvidiaPackages.beta;
-    package = config.boot.kernelPackages.nvidiaPackages.stable;
+    package = pkgs.linuxPackages_cachyos-lto.nvidiaPackages.beta;
 
     prime = {
       offload = {
@@ -82,10 +86,15 @@
   };
 
   # Variables
+  services.udev.extraRules = ''
+    KERNEL=="card*", KERNELS=="0000:05:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/igpu"
+  '';
+  
   environment.sessionVariables = {
- #   WLR_DRM_DEVICES = "/dev/dri/by-path/pci-0000:05:00.0-card";
+    WLR_DRM_DEVICES = "/dev/dri/igpu";
   };
 
+  
   # Set your time zone.
   time.timeZone = "America/New_York";
 
@@ -121,6 +130,7 @@
       overskride
       myxer
       fastfetch
+      lan-mouse_git
     ];
   
   # Login Manager
