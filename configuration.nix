@@ -8,6 +8,11 @@
     flake = pkgs.fetchurl {
       url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/flake.nix";
       hash = "sha256-K6yRKoMzJv21I0WvAxjwWxZQ1hoE5RL3GXhyeXxJCnk="; 
+	};
+      
+    mutability = pkgs.fetchurl {
+      url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/mutability.nix";
+      hash = "sha256-9oIVJVJOwM55CkOwGFbH0SKDIDz1BMLiiGa3S/dOAJ0="; 
     };
 
   in
@@ -116,7 +121,6 @@
       overskride
       myxer
       fastfetch
-      nvtopPackages.full
     ];
   
   # Login Manager
@@ -139,7 +143,7 @@
   		mutable = true;
   		force = true;
   		source = pkgs.fetchurl {
-  			url = "https://raw.githubusercontent.com/riverwm/river-classic/refs/heads/main/example/init";
+  			url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/init";
   			hash = "sha256-1mQwbmoiLyNG3RvQf7cBT0XZzNvzGPmObYsZjZRHxes=";
   		};
   	  };
@@ -147,9 +151,15 @@
 
 
   # /etc/nixos Files
-    system.activationScripts.seedEtcNixFlake = lib.stringAfter [ "etc" ] ''
+    system.activationScripts.EtcNixFlake = lib.stringAfter [ "etc" ] ''
       if [ ! -e /etc/nixos/flake.nix ]; then
       install -m 0644 -o root -g root ${flake} /etc/nixos/flake.nix
+      fi
+    '';
+
+    system.activationScripts.EtcNixMutability = lib.stringAfter [ "etc" ] ''
+      if [ ! -e /etc/nixos/mutability.nix ]; then
+      install -m 0644 -o root -g root ${mutability} /etc/nixos/mutability.nix
       fi
     '';
 
