@@ -2,12 +2,19 @@ sudo mv /etc/nixos/configuration.nix /etc/nixos/configuration.nix.ORIGINAL.BACKU
 
 mkdir ~/.config
 mkdir ~/.config/river
+mkdir ~/.config/i3bar-river
+mkdir ~/.config/i3status-rust
 
 sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/configuration.nix
 
 sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/flake.nix
 
 sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/init
+
+sudo curl -L -o ~/.config/river/i3bar-river https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/bar_config.toml
+
+sudo curl -L -o ~/.config/river/i3status-rust https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/status_config.toml
+
 
 sudo nixos-rebuild switch --flake /etc/nixos/#hybrid
 
