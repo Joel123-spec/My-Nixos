@@ -12,9 +12,6 @@
       hybrid = nixpkgs.lib.nixosSystem {
         system = "x86_64-linux";
         modules = [
-		{
-		#nixpkgs.config.problems.handlers.cups.broken = "warn";
-		}
           ./configuration.nix
           chaotic.nixosModules.default
         ];
