@@ -1,6 +1,6 @@
 INSTALL: !!! WILL TAKE A WHILE !!!
 ```
-sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && ./FreshInstall
+sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
 ```
 or manually do it just more typing
 
