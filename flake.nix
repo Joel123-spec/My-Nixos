@@ -16,7 +16,6 @@
 		#nixpkgs.config.problems.handlers.cups.broken = "warn";
 		}
           ./configuration.nix
-          /etc/nixos/hardware-configuration.nix
           chaotic.nixosModules.default
         ];
       };
