@@ -1,4 +1,4 @@
-INSTALL:
+INSTALL: !!! WILL TAKE A WHILE !!!
 ```
 sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && ./FreshInstall
 ```
