@@ -19,3 +19,5 @@ sudo curl -L -o ~/.config/i3status-rust/config.toml https://raw.githubuserconten
 sudo nixos-rebuild switch --flake /etc/nixos/#hybrid
 
 sudo chown -R $USER:users ~
+
+sudo chmod 777 ~/.config/river/init
