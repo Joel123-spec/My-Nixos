@@ -4,12 +4,21 @@ sudo curl -L -o ~/ https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/
 ```
 or manually do it, both work
 
+ISO:
+```
+I got my ISO from
+https://releases.nixos.org/?prefix=nixos/26.05/nixos-26.05.10057.cf9d2fb3e50f/
+I downloaded nixos-graphical-26.05-x86_64-linux.iso version
+used the top option (GNOME lts I believe)
+installed with no desktop environment
+```
+
 Improvements 
 * Less memory
 * More configurable outside of config but still no outside interaction needed
 * slightly more organized
 * No home manager setup included and forced
-* works on fresh install (only tested nixos 26.05)
+* works on fresh install with a one liner command (only tested one iso)
 
 # My-Nixos
 My Nixos Setup
