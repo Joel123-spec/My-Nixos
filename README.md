@@ -18,7 +18,10 @@ Improvements
 * More configurable outside of config but still no outside interaction needed
 * slightly more organized
 * No home manager setup included and forced
-* works on fresh install with a one liner command (only tested one iso)
+
+Features
+* Works on fresh install with just one command
+* Bar, mouse-pad, and other basic applications already configured
 
 # My-Nixos
 My Nixos Setup
