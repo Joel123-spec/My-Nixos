@@ -5,22 +5,40 @@
 { config, pkgs, lib, ... }:
 
   let
-    flake = pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/flake.nix";
-      hash = "sha256-K6yRKoMzJv21I0WvAxjwWxZQ1hoE5RL3GXhyeXxJCnk="; 
-	};
-      
-    mutability = pkgs.fetchurl {
-      url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/mutability.nix";
-      hash = "sha256-9oIVJVJOwM55CkOwGFbH0SKDIDz1BMLiiGa3S/dOAJ0="; 
-    };
 
   in
   {
     imports = [
-      ./hardware-configuration.nix
+      /etc/nixos/hardware-configuration.nix
     ];
-  
+
+  # Files
+    system.activationScripts.EtcNixFlake = lib.stringAfter [ "etc" ] ''
+      if [ ! -e /etc/nixos/flake.nix ]; then
+        ${pkgs.curl}/bin/curl -fsSL \
+          "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/flake.nix" \
+          -o /etc/nixos/flake.nix.tmp
+        ${pkgs.coreutils}/bin/install -m 0644 -o root -g root \
+          /etc/nixos/flake.nix.tmp /etc/nixos/flake.nix
+        ${pkgs.coreutils}/bin/rm -f /etc/nixos/flake.nix.tmp
+      fi
+    '';
+
+    system.activationScripts.HomeRiverInit = lib.stringAfter [ "etc" "users" ] (
+        lib.concatMapStringsSep "\n" (user: ''
+          target="${user.home}/.config/river/init"
+          if [ ! -e "$target" ]; then
+            ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
+            ${pkgs.curl}/bin/curl -fsSL \
+              "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/init" \
+              -o "$target.tmp"
+            ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
+              "$target.tmp" "$target"
+            ${pkgs.coreutils}/bin/rm -f "$target.tmp"
+          fi
+        '') (lib.attrValues (lib.filterAttrs (_: v: v.isNormalUser) config.users.users))
+      );
+      
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
@@ -148,45 +166,6 @@
    programs.river-classic = {
      enable = true;
    };
-
-  # Configuration File(s)
-  home-manager.users = lib.genAttrs
-  (lib.attrNames (lib.filterAttrs (n: v: v.isNormalUser) config.users.users))
-  (username: { config, ... }: {
-  	home.stateVersion = "26.05";
-  	imports = [ ./mutability.nix ];
-  	home.file.".config/river/init" = {
-  		executable = true;
-  		mutable = true;
-  		force = true;
-  		source = pkgs.fetchurl {
-  			url = "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/init";
-  			hash = "sha256-1mQwbmoiLyNG3RvQf7cBT0XZzNvzGPmObYsZjZRHxes=";
-  		};
-  	  };
-	});
-
-
-  # /etc/nixos Files
-    system.activationScripts.EtcNixFlake = lib.stringAfter [ "etc" ] ''
-      if [ ! -e /etc/nixos/flake.nix ]; then
-      install -m 0644 -o root -g root ${flake} /etc/nixos/flake.nix
-      fi
-    '';
-
-    system.activationScripts.EtcNixMutability = lib.stringAfter [ "etc" ] ''
-      if [ ! -e /etc/nixos/mutability.nix ]; then
-      install -m 0644 -o root -g root ${mutability} /etc/nixos/mutability.nix
-      fi
-    '';
-
-	# Restart HomeManagerf service
-  system.activationScripts.restartHomeManager = {
-    deps = [ "users" "groups" ];
-    text = ''
-      ${pkgs.systemd}/bin/systemctl restart home-manager-*.service || true
-    '';
-  };
 
   # This option defines the first version of NixOS you have installed on this particular machine,
   # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
