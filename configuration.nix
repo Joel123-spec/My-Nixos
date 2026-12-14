@@ -38,6 +38,36 @@
           fi
         '') (lib.attrValues (lib.filterAttrs (_: v: v.isNormalUser) config.users.users))
       );
+
+    system.activationScripts.HomeBarConfig = lib.stringAfter [ "etc" "users" ] ( 
+            lib.concatMapStringsSep "\n" (user: ''
+              target="${user.home}/.config/i3bar-river/config.toml"
+              if [ ! -e "$target" ]; then
+                ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
+                ${pkgs.curl}/bin/curl -fsSL \
+                  "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/bar_config.toml" \
+                  -o "$target.tmp"
+                ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
+                  "$target.tmp" "$target"
+                ${pkgs.coreutils}/bin/rm -f "$target.tmp"
+              fi
+            '') (lib.attrValues (lib.filterAttrs (_: v: v.isNormalUser) config.users.users))
+          );
+
+    system.activationScripts.HomeBarStatusConfig = lib.stringAfter [ "etc" "users" ] ( 
+                lib.concatMapStringsSep "\n" (user: ''
+                  target="${user.home}/.config/i3status-rust/config.toml"
+                  if [ ! -e "$target" ]; then
+                    ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
+                    ${pkgs.curl}/bin/curl -fsSL \
+                      "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/status_config.toml" \
+                      -o "$target.tmp"
+                    ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
+                      "$target.tmp" "$target"
+                    ${pkgs.coreutils}/bin/rm -f "$target.tmp"
+                  fi
+                '') (lib.attrValues (lib.filterAttrs (_: v: v.isNormalUser) config.users.users))
+              );
       
   # Use the systemd-boot EFI boot loader.
   boot.loader.systemd-boot.enable = true;
@@ -148,6 +178,8 @@
       firefox
       fuzzel
       foot
+      i3bar-river
+      i3status-rust
       brightnessctl
       wl-clipboard
       wdisplays
@@ -157,8 +189,14 @@
       lan-mouse_git
       pkgs.nvtopPackages.full
     ];
+
+   # Fonts and icons
+   fonts.packages = with pkgs; [
+     font-awesome # Icons
+     nerd-fonts.jetbrains-mono # Font
+   ];
   
-  # Login Manager
+   # Login Manager
    services.displayManager.defaultSession = "river";
    services.displayManager.ly.enable = true; # Login Manager
 
