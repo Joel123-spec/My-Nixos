@@ -9,10 +9,10 @@
   in
   {
     imports = [
-      /etc/nixos/hardware-configuration.nix
+      ./hardware-configuration.nix
     ];
 
-  # Files
+  # Files (only downloads if missing file)
     system.activationScripts.EtcNixFlake = lib.stringAfter [ "etc" ] ''
       if [ ! -e /etc/nixos/flake.nix ]; then
         ${pkgs.curl}/bin/curl -fsSL \
@@ -24,7 +24,7 @@
       fi
     '';
 
-    system.activationScripts.HomeRiverInit = lib.stringAfter [ "etc" "users" ] (
+    system.activationScripts.HomeRiverInit = lib.stringAfter [ "etc" "users" ] ( 
         lib.concatMapStringsSep "\n" (user: ''
           target="${user.home}/.config/river/init"
           if [ ! -e "$target" ]; then
