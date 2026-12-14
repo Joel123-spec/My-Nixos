@@ -29,54 +29,17 @@ guide --> https://github.com/nix-community/lanzaboote/blob/master/docs/getting-s
 short simplified guide:
 ```
 systemctl reboot --firmware-setup :: this command will send you to bios, under security click "Reset to Setup Mode"
-in config: change false to true under boot.lanzaboote = enable = false --> true
-in config: remove boot.loader.systemd-boot.enable = true; and uncomment boot.loader.systemd-boot.enable = lib.mkForce false;
-sudo sbctl create-keys
-sudo sbctl enroll-keys --microsoft
+sudo nix-shell -p sbctl --run "sbctl create-keys"
+sudo mkdir -p /var/lib/sbctl/keys/custom/db
+sudo cp /tmp/cachyos-key/usr/share/secureboot/keys/db/* /var/lib/sbctl/keys/custom/db/
+sudo nix-shell -p sbctl --run "sbctl enroll-keys --microsoft --custom"
 sudo nixos-rebuild switch
 systemctl reboot --firmware-setup :: enable secure boot
 ```
 
-Epic Games Launcher guide
-```
-* Fallow the secure boot guide above
+Epic Games Launcher guide: (pre-configured) --> https://github.com/xddxdd/nix-cachyos-kernel/blob/master/docs/eac.md
 
-in configuration add::
-boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
-  programs.appimage = {
-      enable = true;
-      binfmt = true;
-    };
-::
-
-make sure tpm is turned on:: systemctl reboot --firmware-setup 
-Download the app image from their official site: https://launcher.epicgames.com/
-appimage-run Downloads/EpicGamesLauncher-x86_64-*.AppImage & disown && exit
-
-SNIPPET:::
-
-  # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = lib.mkForce false;
-  boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
-  boot.loader.efi.canTouchEfiVariables = true;
-  boot.loader.timeout = 1;
-
-  # lanzaboote
-  boot.lanzaboote = {
-      enable = true;
-      pkiBundle = "/var/lib/sbctl";
-    };
-
-  # For .Appimage
-  programs.appimage = {
-      enable = true;
-      binfmt = true;
-    };
-
-      
-  # Chaotic CachyOS Kernel
-  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
-```
+https://wiki.cachyos.org/configuration/easy_anti_cheat/#manual-setup :: a lot of good information
 
 # My-Nixos
 My Nixos Setup
