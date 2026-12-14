@@ -165,7 +165,6 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    package = pkgs.mesa_git;
     extraPackages = [
     config.hardware.nvidia.package
     ];
