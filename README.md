@@ -1,6 +1,3 @@
-TESTING!!! TESTING!!! at this time this may not work
-!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-
 INSTALL: !!! WILL TAKE A WHILE !!!
 ```
 sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
@@ -38,6 +35,47 @@ sudo sbctl create-keys
 sudo sbctl enroll-keys --microsoft
 sudo nixos-rebuild switch
 systemctl reboot --firmware-setup :: enable secure boot
+```
+
+Epic Games Launcher guide
+```
+* Fallow the secure boot guide above
+
+in configuration add::
+boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
+  programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
+::
+
+make sure tpm is turned on:: systemctl reboot --firmware-setup 
+Download the app image from their official site: https://launcher.epicgames.com/
+appimage-run Downloads/EpicGamesLauncher-x86_64-*.AppImage & disown && exit
+
+SNIPPET:::
+
+  # Use the systemd-boot EFI boot loader.
+  boot.loader.systemd-boot.enable = lib.mkForce false;
+  boot.kernel.sysctl."kernel.kexec_load_disabled" = 1;
+  boot.loader.efi.canTouchEfiVariables = true;
+  boot.loader.timeout = 1;
+
+  # lanzaboote
+  boot.lanzaboote = {
+      enable = true;
+      pkiBundle = "/var/lib/sbctl";
+    };
+
+  # For .Appimage
+  programs.appimage = {
+      enable = true;
+      binfmt = true;
+    };
+
+      
+  # Chaotic CachyOS Kernel
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
 ```
 
 # My-Nixos
