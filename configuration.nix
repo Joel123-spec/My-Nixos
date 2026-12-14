@@ -70,22 +70,21 @@
               );
       
   # Use the systemd-boot EFI boot loader.
-  boot.loader.systemd-boot.enable = true;
+  boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
-  # Chaotic CachyOS Kernel
-  boot.kernelPackages = pkgs.linuxPackages_cachyos-lts;
+  # lanzaboote
+  boot.lanzaboote = {
+      enable = false;
+      pkiBundle = "/var/lib/sbctl";
+    };
 
-  # Nvidia GSP
-  boot.kernelParams = [ "nvidia.NVreg_EnableGpuFirmware=0" ];
+  # Chaotic CachyOS Kernel
+  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
   
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
-
-  # NIC
-  boot.extraModulePackages = [ config.boot.kernelPackages.r8168 ];
-  boot.blacklistedKernelModules = [ "r8169" ];
 
   networking.hostName = "hybrid"; # Define your hostname.
 
@@ -100,9 +99,9 @@
   
   # Services
   services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
-  services.thermald.enable = true;
-  services.seatd.enable = true;
-  
+    services.seatd.enable = true;
+    services.power-profiles-daemon.enable = true;
+    programs.gamemode.enable = true;
 
   # Sound via pipewire
   services.pipewire = {
@@ -118,12 +117,14 @@
     modesetting.enable = true;
     open = false;
 
+    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
+
     powerManagement = {
       enable = true;
       finegrained = true;
     };
-    
-    package = pkgs.nvidia_cachyos-lts;
+
+    dynamicBoost.enable = true;
 
     prime = {
       offload = {
@@ -144,6 +145,8 @@
     WLR_DRM_DEVICES = "/dev/dri/igpu";
   };
 
+  # Nvidia GSP
+  boot.kernelParams = [ "nvidia.NVreg_EnableGpuFirmware=0" ];
   
   # Set your time zone.
   time.timeZone = "America/New_York";
@@ -165,14 +168,12 @@
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
-    extraPackages = [
-    config.hardware.nvidia.package
-    ];
   };
   
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
     environment.systemPackages = with pkgs; [
+      pkgs.sbctl
       micro
       pamixer
       firefox
