@@ -30,11 +30,13 @@ Features
 How to enable secure boot:
 guide --> https://github.com/nix-community/lanzaboote/blob/master/docs/getting-started/prepare-your-system.md
 short simplified guide:
+```
 systemctl reboot --firmware-setup :: this command will send you to bios, under security click "Reset to Setup Mode"
 in config: change false to true under boot.lanzaboote = enable = false --> true
 sudo sbctl create-keys
 sudo sbctl enroll-keys --microsoft
 sudo nixos-rebuild switch
+```
 
 # My-Nixos
 My Nixos Setup
