@@ -11,9 +11,9 @@ sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-s
 
 sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/init
 
-sudo curl -L -o ~/.config/river/i3bar-river https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/bar_config.toml
+sudo curl -L -o ~/.config/i3bar-river https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/bar_config.toml
 
-sudo curl -L -o ~/.config/river/i3status-rust https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/status_config.toml
+sudo curl -L -o ~/.config/i3status-rust https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/status_config.toml
 
 
 sudo nixos-rebuild switch --flake /etc/nixos/#hybrid
