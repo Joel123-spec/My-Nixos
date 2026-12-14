@@ -1,3 +1,6 @@
+TESTING!!! TESTING!!! at this time this may not work
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+
 INSTALL: !!! WILL TAKE A WHILE !!!
 ```
 sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
@@ -22,6 +25,16 @@ Improvements
 Features
 * Works on fresh install with just one command
 * Bar, mouse-pad, and other basic applications already configured
+* Can easily add secure boot
+
+How to enable secure boot:
+guide --> https://github.com/nix-community/lanzaboote/blob/master/docs/getting-started/prepare-your-system.md
+short simplified guide:
+systemctl reboot --firmware-setup :: this command will send you to bios, under security click "Reset to Setup Mode"
+in config: change false to true under boot.lanzaboote = enable = false --> true
+sudo sbctl create-keys
+sudo sbctl enroll-keys --microsoft
+sudo nixos-rebuild switch
 
 # My-Nixos
 My Nixos Setup
