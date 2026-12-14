@@ -33,9 +33,11 @@ short simplified guide:
 ```
 systemctl reboot --firmware-setup :: this command will send you to bios, under security click "Reset to Setup Mode"
 in config: change false to true under boot.lanzaboote = enable = false --> true
+in config: remove boot.loader.systemd-boot.enable = true; and uncomment boot.loader.systemd-boot.enable = lib.mkForce false;
 sudo sbctl create-keys
 sudo sbctl enroll-keys --microsoft
 sudo nixos-rebuild switch
+systemctl reboot --firmware-setup :: enable secure boot
 ```
 
 # My-Nixos
