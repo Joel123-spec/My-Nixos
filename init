@@ -39,8 +39,8 @@ riverctl map normal Super Comma focus-output previous
 riverctl map normal Super+Shift Period send-to-output next
 riverctl map normal Super+Shift Comma send-to-output previous
 
-# Super+Shift+W to bump the focused view to the top of the layout stack
-riverctl map normal Super+Shift W zoom
+# Super+Shift+F to bump the focused view to the top of the layout stack
+riverctl map normal Super+Shift F zoom
 
 # Super+H and Super+L to decrease/increase the main ratio of rivertile(1)
 riverctl map normal Super H send-layout-cmd rivertile "main-ratio -0.05"
@@ -71,8 +71,8 @@ riverctl map normal Super+Alt+Shift L resize horizontal 100
 # Super + Left Mouse Button to move views
 riverctl map-pointer normal Super BTN_LEFT move-view
 
-# Super + Right Mouse Button to resize views
-riverctl map-pointer normal Super BTN_RIGHT resize-view
+# Super+Shift + Left Mouse Button to resize views
+riverctl map-pointer normal Super+Shift BTN_LEFT resize-view
 
 # Super + Middle Mouse Button to toggle float
 riverctl map-pointer normal Super BTN_MIDDLE toggle-float
