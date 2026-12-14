@@ -1,8 +1,8 @@
 INSTALL:
 ```
-sudo curl -L -o ~/ https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && ./FreshInstall
+sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && ./FreshInstall
 ```
-or manually do it, both work
+or manually do it just more typing
 
 ISO:
 ```
@@ -27,4 +27,4 @@ This is my Nix configuration setup
 
 I am new-ish to the Nixos community
 
-THIS IS THE MAIN BRANCH
+THIS IS THE MAIN BRANCH 
