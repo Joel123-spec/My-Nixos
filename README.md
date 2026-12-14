@@ -10,7 +10,7 @@ sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/J
 
 sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/flake.nix
 
-sudo nixos-rebuild switch --flake /etc/nixos/#hybrid (change hybrid to host name)
+sudo nixos-rebuild switch --flake /etc/nixos/#hybrid #(change hybrid to host name)
 ```
 
 Improvements 
