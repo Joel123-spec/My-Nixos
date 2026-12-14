@@ -1,5 +1,8 @@
 sudo mv /etc/nixos/configuration.nix /etc/nixos/configuration.nix.ORIGINAL.BACKUP
 
+mkdir ~/.config
+mkdir ~/.config/river
+
 sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/configuration.nix
 
 sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/flake.nix
