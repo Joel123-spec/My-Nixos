@@ -1,23 +1,13 @@
-New Setup: Using river-classic and files pulled in from GitHub are able to be modified without getting overwritten by nixos-rebuild switch while getting automatically pulled if a file(s) aren't found
-
-MODIFYING CURRENTLY: WILL NOT WORK AT THIS TIME!
-
-First Time commands:
+INSTALL:
 ```
-sudo mv /etc/nixos/configuration.nix /etc/nixos/configuration.nix.ORIGINAL.BACKUP
-
-sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/configuration.nix
-
-sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/flake.nix
-
-sudo nixos-rebuild switch --flake /etc/nixos/#hybrid #(change hybrid to host name)
+sudo curl -L -o ~/ https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && ./FreshInstall
 ```
+or manually do it, both work
 
 Improvements 
 * Less memory
 * More configurable outside of config but still no outside interaction needed
-* slightly more organized and better with showing my sources of code
-* speed
+* slightly more organized
 * No home manager setup included and forced
 * works on fresh install (only tested nixos 26.05)
 
