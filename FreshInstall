@@ -7,7 +7,7 @@ sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/J
 
 sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/flake.nix
 
-sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos.main/init
+sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/init
 
 sudo nixos-rebuild switch --flake /etc/nixos/#hybrid
 
