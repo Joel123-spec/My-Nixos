@@ -186,7 +186,13 @@
   
    # Login Manager
    services.displayManager.defaultSession = "river";
-   services.displayManager.ly.enable = true; # Login Manager
+
+   services.displayManager.ly = {
+     enable = true;
+     settings = {
+       tty = 2; 
+       };
+     };
 
    # River
    programs.river-classic = {
