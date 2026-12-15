@@ -77,6 +77,7 @@
 
   boot.kernelParams = [ 
   "nvidia.NVreg_EnableGpuFirmware=0" # Nvidia GSP
+  "preempt=full"
   ];
   
   # Experimental
