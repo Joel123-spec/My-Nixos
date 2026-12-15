@@ -159,7 +159,6 @@
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
     environment.systemPackages = with pkgs; [
-      pkgs.sbctl
       micro
       pamixer
       firefox
@@ -174,7 +173,6 @@
       myxer
       fastfetch
       lan-mouse_git
-      pkgs.nvtopPackages.full
     ];
 
    # Fonts and icons
