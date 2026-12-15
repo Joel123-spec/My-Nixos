@@ -67,13 +67,13 @@
   # Kernel
   boot.kernelPackages = pkgs.linuxPackages_6_12;
 
-  services.scx-loader = {
-    enable = true;
-    config = {
-  	 default_sched = "scx_lavd";
-   	 default_mode = "Gaming";
-   	};
-  };
+#  services.scx-loader = {
+#    enable = true;
+#    config = {
+#  	 default_sched = "scx_lavd";
+#   	 default_mode = "Gaming";
+#   	};
+#  };
 
   boot.kernelParams = [ 
   "nvidia.NVreg_EnableGpuFirmware=0" # Nvidia GSP
@@ -180,7 +180,6 @@
       overskride
       myxer
       fastfetch
-      lan-mouse_git
     ];
 
    # Fonts and icons
@@ -195,7 +194,7 @@
    services.displayManager.ly = {
      enable = true;
      settings = {
-       tty = 2; 
+       tty = 1; 
        };
      };
 
