@@ -29,9 +29,11 @@ guide --> https://github.com/nix-community/lanzaboote/blob/master/docs/getting-s
 short simplified guide:
 ```
 systemctl reboot --firmware-setup :: this command will send you to bios, under security click "Reset to Setup Mode"
-sudo nix-shell -p sbctl --run "sbctl create-keys"
+nix build --print-out-paths github:TXG0Fk3/nix-cachyos-eac#cachyos-eac-signing-key
 sudo mkdir -p /var/lib/sbctl/keys/custom/db
-sudo cp /tmp/cachyos-key/usr/share/secureboot/keys/db/* /var/lib/sbctl/keys/custom/db/
+sudo cp /nix/store/5gpnx10nljc757imy1s7na9irxp0qids-cachyos-eac-signing-key-1-2/*### <-- might change ###/var/lib/sbctl/keys/custo
+m/db/
+sudo rm /var/lib/sbctl/keys/custom/db/cachyos-eac-ca.crt
 sudo nix-shell -p sbctl --run "sbctl enroll-keys --microsoft --custom"
 sudo nixos-rebuild switch
 systemctl reboot --firmware-setup :: enable secure boot
