@@ -7,8 +7,6 @@ mkdir ~/.config/i3status-rust
 
 sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/configuration.nix
 
-sudo curl -L -o /etc/nixos/flake.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/flake.nix
-
 sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/init
 
 sudo curl -L -o ~/.config/i3bar-river/config.toml https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/bar_config.toml
