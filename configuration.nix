@@ -178,6 +178,7 @@
       overskride
       myxer
       fastfetch
+      pkgs.nvtopPackages.full
     ];
 
    # Fonts and icons
