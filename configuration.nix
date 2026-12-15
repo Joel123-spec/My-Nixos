@@ -13,16 +13,6 @@
     ];
 
   # Files (only downloads if missing file)
-    system.activationScripts.EtcNixFlake = lib.stringAfter [ "etc" ] ''
-      if [ ! -e /etc/nixos/flake.nix ]; then
-        ${pkgs.curl}/bin/curl -fsSL \
-          "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/flake.nix" \
-          -o /etc/nixos/flake.nix.tmp
-        ${pkgs.coreutils}/bin/install -m 0644 -o root -g root \
-          /etc/nixos/flake.nix.tmp /etc/nixos/flake.nix
-        ${pkgs.coreutils}/bin/rm -f /etc/nixos/flake.nix.tmp
-      fi
-    '';
 
     system.activationScripts.HomeRiverInit = lib.stringAfter [ "etc" "users" ] ( 
         lib.concatMapStringsSep "\n" (user: ''
@@ -70,19 +60,13 @@
               );
       
   # Use the systemd-boot EFI boot loader.
-  #boot.loader.systemd-boot.enable = lib.mkForce false;
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
-  # lanzaboote
-  boot.lanzaboote = {
-      enable = false;
-      pkiBundle = "/var/lib/sbctl";
-    };
-
-  # Chaotic CachyOS Kernel
-  boot.kernelPackages = pkgs.linuxPackages_cachyos-eac-bin;
+  #  Kernel
+  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
+  boot.kernelParams = [ "preempt=full" ];
   
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
