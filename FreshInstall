@@ -14,7 +14,7 @@ sudo curl -L -o ~/.config/i3bar-river/config.toml https://raw.githubusercontent.
 sudo curl -L -o ~/.config/i3status-rust/config.toml https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/status_config.toml
 
 
-sudo nixos-rebuild switch --flake /etc/nixos/#hybrid
+sudo nixos-rebuild switch
 
 sudo chown -R $USER:users ~
 
