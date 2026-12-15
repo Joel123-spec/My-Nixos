@@ -65,8 +65,12 @@
   boot.loader.timeout = 1;
 
   #  Kernel
-  boot.kernelPackages = pkgs.linuxPackages_xanmod_latest;
-  boot.kernelParams = [ "preempt=full" ];
+  boot.kernelPackages = pkgs.linuxPackages_xanmod;
+
+  boot.kernelParams = [ 
+  "preempt=full"
+  "nvidia.NVreg_EnableGpuFirmware=0" # Nvidia GSP
+  ];
   
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -130,8 +134,6 @@
     WLR_DRM_DEVICES = "/dev/dri/igpu";
   };
 
-  # Nvidia GSP
-  boot.kernelParams = [ "nvidia.NVreg_EnableGpuFirmware=0" ];
   
   # Set your time zone.
   time.timeZone = "America/New_York";
