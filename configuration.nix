@@ -67,13 +67,11 @@
   # Kernel
   boot.kernelPackages = pkgs.linuxPackages_6_12;
 
-#  services.scx-loader = {
-#    enable = true;
-#    config = {
-#  	 default_sched = "scx_lavd";
-#   	 default_mode = "Gaming";
-#   	};
-#  };
+  services.scx = {
+    enable = true;
+    scheduler = "scx_lavd";
+  	 extraArgs = ["--performance"];
+ };
 
   boot.kernelParams = [ 
   "nvidia.NVreg_EnableGpuFirmware=0" # Nvidia GSP
