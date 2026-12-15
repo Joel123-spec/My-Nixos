@@ -22,4 +22,3 @@ Improvements
 Features
 * Works on fresh install with just one command
 * Bar, mouse-pad, and other basic applications already configured
-* Can easily add secure boot
