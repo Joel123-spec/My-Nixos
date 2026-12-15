@@ -64,11 +64,18 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
-  #  Kernel
-  boot.kernelPackages = pkgs.linuxPackages_xanmod;
+  # Kernel
+  boot.kernelPackages = pkgs.linuxPackages_6_12;
+
+  services.scx-loader = {
+    enable = true;
+    config = {
+  	 default_sched = "scx_lavd";
+   	 default_mode = "Gaming";
+   	};
+  };
 
   boot.kernelParams = [ 
-  "preempt=full"
   "nvidia.NVreg_EnableGpuFirmware=0" # Nvidia GSP
   ];
   
