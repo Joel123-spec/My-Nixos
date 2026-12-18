@@ -1,6 +1,7 @@
+This release is more like a template that I use
 INSTALL:
 ```
-sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
+sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/stable1/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
 ```
 or manually do it just more typing
 
@@ -22,3 +23,5 @@ Improvements
 Features
 * Works on fresh install with just one command
 * Bar, mouse-pad, and other basic applications already configured
+
+I AM DONE WITH THIS, I am going to move on with a completely different kernel and NVIDIA drivers, as well as some GAME/PCVR setups
