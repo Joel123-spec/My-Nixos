@@ -1,6 +1,8 @@
 UPDATING DO NOT USE
 USE STABLE CHANNEL FOR NOW!!!!!!!!!!!!!!!!
 
+This will be a continuation of the stable channel
+
 INSTALL:
 ```
 sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
