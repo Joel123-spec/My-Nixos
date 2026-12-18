@@ -20,7 +20,7 @@
           if [ ! -e "$target" ]; then
             ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
             ${pkgs.curl}/bin/curl -fsSL \
-              "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/init" \
+              "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/stable1/init" \
               -o "$target.tmp"
             ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
               "$target.tmp" "$target"
@@ -35,7 +35,7 @@
               if [ ! -e "$target" ]; then
                 ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
                 ${pkgs.curl}/bin/curl -fsSL \
-                  "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/bar_config.toml" \
+                  "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/stable1/bar_config.toml" \
                   -o "$target.tmp"
                 ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
                   "$target.tmp" "$target"
@@ -50,7 +50,7 @@
                   if [ ! -e "$target" ]; then
                     ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
                     ${pkgs.curl}/bin/curl -fsSL \
-                      "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/status_config.toml" \
+                      "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/stable1/status_config.toml" \
                       -o "$target.tmp"
                     ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
                       "$target.tmp" "$target"
