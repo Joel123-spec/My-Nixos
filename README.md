@@ -11,6 +11,7 @@ AT THIS POINT I AM NOT RESPONSIBLE FOR ANY DAMAGES YOU DO!
 This will be a continuation of the stable channel
 
 Read this as I will be using this: https://github.com/jaxxen-dev/nixos-eac <-- this helped me a lot, so a big thanks :)
+
 INSTALL:
 ```
 sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/stable1/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
