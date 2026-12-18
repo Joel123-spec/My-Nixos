@@ -1,4 +1,4 @@
-UPDATING DO NOT USE
+UPDATING DO NOT USE,
 USE STABLE CHANNEL FOR NOW!!!!!!!!!!!!!!!!
 
 This will be a continuation of the stable channel
