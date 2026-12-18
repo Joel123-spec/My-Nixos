@@ -10,7 +10,7 @@ AT THIS POINT I AM NOT RESPONSIBLE FOR ANY DAMAGES YOU DO!
 
 This will be a continuation of the stable channel
 
-Read this as I will be using this: https://github.com/rorupuntou/nixos-epic-eac (and https://github.com/jaxxen-dev/nixos-eac) <-- this helped me a lot, so a big thanks :)
+Read this as I will be using this: https://github.com/rorupuntou/nixos-epic-eac <-- this helped me a lot, so a big thanks :)
 
 INSTALL:
 ```
