@@ -5,13 +5,13 @@ mkdir ~/.config/river
 mkdir ~/.config/i3bar-river
 mkdir ~/.config/i3status-rust
 
-sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/stable1/configuration.nix
+sudo curl -L -o /etc/nixos/configuration.nix https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/configuration.nix
 
-sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos/stable1/init
+sudo curl -L -o ~/.config/river/init https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/init
 
-sudo curl -L -o ~/.config/i3bar-river/config.toml https://raw.githubusercontent.com/Joel123-spec/My-Nixos/stable1/bar_config.toml
+sudo curl -L -o ~/.config/i3bar-river/config.toml https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/bar_config.toml
 
-sudo curl -L -o ~/.config/i3status-rust/config.toml https://raw.githubusercontent.com/Joel123-spec/My-Nixos/stable1/status_config.toml
+sudo curl -L -o ~/.config/i3status-rust/config.toml https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/status_config.toml
 
 
 sudo nixos-rebuild switch
