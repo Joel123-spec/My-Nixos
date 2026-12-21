@@ -12,6 +12,9 @@ AT THIS POINT I AM NOT RESPONSIBLE FOR ANY DAMAGES YOU DO!
 
 This will be a continuation of the stable channel
 
+```
+sudo curl -L -o ~/FreshInstall https://raw.githubusercontent.com/Joel123-spec/My-Nixos/main/FreshInstall && sudo chmod 777 FreshInstall && ./FreshInstall
+```
 
 ```
 I got my ISO from
