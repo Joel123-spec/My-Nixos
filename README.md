@@ -25,5 +25,34 @@ installed with no desktop environment
 ```
 
 Improvements 
+* Less GPU vram idle usage
+* security 
 
 Features
+* EAC && EACv2
+
+EAC SETUP:::
+```
+Sources:
+https://github.com/jaxxen-dev/nixos-eac
+https://github.com/rorupuntou/nixos-epic-eac
+
+#BIOS enter SETUP-MODE
+
+sudo nixos-rebuild switch --flake /etc/nixos#hybrid
+
+sudo sbctl create-keys
+sudo sbctl enroll-keys --microsoft
+
+#BIOS enable SECURE-BOOT
+
+sudo eacnix-enroll-mok
+sudo eac-reboot
+
+sudo sbctl verify
+sudo eacnix-check
+uname -r
+
+https://launcher.epicgames.com/ <-- Epic Games Launcher Download
+epic-games-launcher --install ~/Downloads/EpicGamesLauncher*
+```
