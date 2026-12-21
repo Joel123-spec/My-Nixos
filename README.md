@@ -36,7 +36,7 @@ https://github.com/rorupuntou/nixos-epic-eac
 
 #BIOS enter SETUP-MODE
 
-sudo nixos-rebuild switch --flake /etc/nixos#hybrid
+sudo nixos-rebuild switch --flake /etc/nixos#nixos #CHANGE FLAKE!
 
 sudo sbctl create-keys
 sudo sbctl enroll-keys --microsoft
