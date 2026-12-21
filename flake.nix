@@ -21,9 +21,9 @@
 
         ({ lib, ... }: {
           # Daily NixOS signed with Lanzaboote
-          boot.loader.systemd-boot.enable = lib.mkForce false;
+          boot.loader.systemd-boot.enable = lib.mkForce true; # set false
           boot.lanzaboote = {
-            enable = true;
+            enable = false; # set true 
             pkiBundle = "/var/lib/sbctl";
           };
 
