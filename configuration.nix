@@ -29,6 +29,22 @@
         '') (lib.attrValues (lib.filterAttrs (_: v: v.isNormalUser) config.users.users))
       );
 
+
+    system.activationScripts.Flake = lib.stringAfter [ "etc" "users" ] ( 
+        lib.concatMapStringsSep "\n" (user: ''
+          target="/etc/nixos/flake.nix"
+          if [ ! -e "$target" ]; then
+            ${pkgs.coreutils}/bin/mkdir -p "$(${pkgs.coreutils}/bin/dirname "$target")"
+            ${pkgs.curl}/bin/curl -fsSL \
+              "https://raw.githubusercontent.com/Joel123-spec/My-Nixos/refs/heads/main/flake.nix" \
+              -o "$target.tmp"
+            ${pkgs.coreutils}/bin/install -m 0755 -o ${lib.escapeShellArg user.name} -g ${lib.escapeShellArg user.group} \
+              "$target.tmp" "$target"
+            ${pkgs.coreutils}/bin/rm -f "$target.tmp"
+          fi
+        '') (lib.attrValues (lib.filterAttrs (_: v: v.isNormalUser) config.users.users))
+      );
+
     system.activationScripts.HomeBarConfig = lib.stringAfter [ "etc" "users" ] ( 
             lib.concatMapStringsSep "\n" (user: ''
               target="${user.home}/.config/i3bar-river/config.toml"
@@ -64,19 +80,16 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
-  # Kernel
-  boot.kernelPackages = pkgs.linuxPackages_6_12;
-
-  services.scx = {
+  services.scx-loader = {
     enable = true;
-    scheduler = "scx_lavd";
-  	 extraArgs = ["--performance"];
- };
+    config = {
+      default_sched = "scx_lavd";
+      default_mode = "Gaming";
+    };
+  };
 
-  boot.kernelParams = [ 
-  "nvidia.NVreg_EnableGpuFirmware=0" # Nvidia GSP
-  "preempt=full"
-  ];
+  boot.kernelParams = [
+    ];
   
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
@@ -108,37 +121,8 @@
 
   # Nvida
   hardware.nvidia = {
-    modesetting.enable = true;
-    open = false;
-
-    package = config.boot.kernelPackages.nvidiaPackages.legacy_580;
-
-    powerManagement = {
-      enable = true;
-      finegrained = true;
-    };
-
-    dynamicBoost.enable = true;
-
-    prime = {
-      offload = {
-        enable = true;
-        enableOffloadCmd = true;
-      };  
-      amdgpuBusId = "PCI:5:0:0";
-      nvidiaBusId = "PCI:1:0:0";
-    };    
+    open = true;
   };
-
-  # Variables
-  services.udev.extraRules = ''
-    KERNEL=="card*", KERNELS=="0000:05:00.0", SUBSYSTEM=="drm", SUBSYSTEMS=="pci", SYMLINK+="dri/igpu"
-  '';
-  
-  environment.sessionVariables = {
-    WLR_DRM_DEVICES = "/dev/dri/igpu";
-  };
-
   
   # Set your time zone.
   time.timeZone = "America/New_York";
@@ -155,30 +139,35 @@
   };
 
   # Allow unfree packages
-  nixpkgs.config.allowUnfree = true; 
+  nixpkgs.config.allowUnfree = true;
+  nixpkgs.config.nvidia.acceptLicense = true;
 
   hardware.graphics = {
     enable = true;
     enable32Bit = true;
   };
+
   
   # List packages installed in system profile.
   # You can use https://search.nixos.org/ to find more packages (and options).
     environment.systemPackages = with pkgs; [
       micro
+      sbctl
       pamixer
       firefox
       fuzzel
       foot
       i3bar-river
       i3status-rust
+      python3
       brightnessctl
       wl-clipboard
       wdisplays
       overskride
       myxer
       fastfetch
-      pkgs.nvtopPackages.full
+    #  nvtop
+      appimage-run
     ];
 
    # Fonts and icons
