@@ -157,6 +157,9 @@ riverctl border-color-unfocused 0x586e75
 # Refresh Config
 riverctl map normal Super+Shift R spawn "$HOME/.config/river/init"
 
+# for EAC
+riverctl spawn "$(nix-store --query --outputs "$(nix-build '<nixpkgs>' -A polkit_gnome --no-out-link)")/libexec/polkit-gnome-authentication-agent-1"
+
 # Auto kill (runs before Startup applications)
 pkill -x i3bar-river
 
