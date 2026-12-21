@@ -80,12 +80,23 @@
   boot.loader.efi.canTouchEfiVariables = true;
   boot.loader.timeout = 1;
 
-  #Kernel
+  # Kernel
   boot.kernelPackages = pkgs.linuxPackages;
 
   boot.kernelParams = [
     ];
-  
+
+  # Games 
+  programs.steam = {
+     enable = true;
+  };
+
+  # VR
+  services.wivrn = {
+   enable = true;
+   openFirewall = true;
+ };
+ 
   # Experimental
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
@@ -99,6 +110,12 @@
 
   # Enable networking
   networking.networkmanager.enable = true;
+  networking.networkmanager.wifi.powersave = false;
+
+  boot.extraModprobeConfig = ''
+      options rtw89_core disable_ps_mode=y
+      options rtw89_pci disable_aspm_l1=y disable_aspm_l1ss=y
+    '';
   
   # Services
   services.xserver.videoDrivers = [ "amdgpu" "nvidia" ];
@@ -161,7 +178,7 @@
       overskride
       myxer
       fastfetch
-    #  nvtop
+      #nvtop
       appimage-run
     ];
 
